@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge Sort Visualizador</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow:hidden;
+}
+
+.container{
+display:grid;
+grid-template-columns:300px 1fr;
+height:100vh;
+}
+
+/* PANEL IZQUIERDO */
+
+.panel{
+background:#111827;
+border-right:1px solid #334155;
+padding:14px;
+overflow:auto;
+z-index:5;
+}
+
+.title{
+font-size:1.05rem;
+margin-bottom:12px;
+color:#38bdf8;
+}
+
+input{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+margin-bottom:10px;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* VISUAL */
+
+.visual{
+position:relative;
+overflow:auto;
+height:100vh;
+padding:40px;
+}
+
+/* NODOS */
+
+.node{
+position:absolute;
+background:#111827;
+border:1px solid #334155;
+border-radius:12px;
+padding:8px;
+min-width:120px;
+transition:0.35s;
+transform:translateX(-50%);
+}
+
+.array{
+display:flex;
+gap:5px;
+justify-content:center;
+}
+
+.cell{
+width:42px;
+height:42px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:8px;
+background:#1e293b;
+border:2px solid #38bdf8;
+font-weight:bold;
+}
+
+.compare{
+border-color:#ef4444;
+background:#3f0d19;
+}
+
+.sorted{
+border-color:#22c55e;
+background:#052e16;
+}
+
+.base{
+border-color:#facc15;
+background:#422006;
+}
+
+.label{
+text-align:center;
+font-size:0.75rem;
+margin-top:6px;
+color:#94a3b8;
+}
+
+/* CODIGO */
+
+.code-line{
+padding:2px 6px;
+border-radius:6px;
+white-space:pre;
+font-size:0.82rem;
+}
+
+.active{
+background:#1d4ed8;
+}
+
+.keyword{
+color:#c678dd;
+}
+
+.func{
+color:#61afef;
+}
+
+.number{
+color:#98c379;
+}
+
+/* BOTON */
+
+.fixed-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:220px;
+z-index:9999;
+}
+
+/* ESTADO */
+
+.floating-state{
+position:fixed;
+top:20px;
+right:20px;
+width:320px;
+max-height:320px;
+overflow:auto;
+background:#111827;
+border:1px solid #334155;
+border-radius:14px;
+padding:12px;
+z-index:9999;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.floating-title{
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+#stack{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.stack-frame{
+background:#0f172a;
+border:1px solid #334155;
+border-radius:10px;
+padding:10px;
+}
+
+.frame-title{
+color:#38bdf8;
+margin-bottom:5px;
+}
+
+.var{
+font-size:0.88rem;
+margin-bottom:4px;
+}
+
+/* LISTA FINAL */
+
+.final-box{
+position:fixed;
+bottom:20px;
+left:320px;
+background:#111827;
+border:1px solid #22c55e;
+padding:12px;
+border-radius:12px;
+z-index:999;
+width:420px;
+}
+
+.final-array{
+display:flex;
+gap:5px;
+margin-top:10px;
+flex-wrap:wrap;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PANEL IZQUIERDO -->
+
+<div class="panel">
+
+<div class="title">
+Código Python
+</div>
+
+<div id="code">
+
+<div class="code-line" id="l1"><span class="keyword">def</span> <span class="func">merge_sort</span>(lista):</div>
+<div class="code-line" id="l2">    <span class="keyword">if</span> len(lista) &lt;= <span class="number">1</span>:</div>
+<div class="code-line" id="l3">        <span class="keyword">return</span> lista</div>
+<div class="code-line" id="l4">    medio = len(lista) // <span class="number">2</span></div>
+<div class="code-line" id="l5">    izquierda = merge_sort(lista[:medio])</div>
+<div class="code-line" id="l6">    derecha = merge_sort(lista[medio:])</div>
+<div class="code-line" id="l7">    <span class="keyword">return</span> Merge(izquierda,derecha)</div>
+
+<br>
+
+<div class="code-line" id="l8"><span class="keyword">def</span> <span class="func">Merge</span>(lista1,lista2):</div>
+<div class="code-line" id="l9">    final = []</div>
+<div class="code-line" id="l10">    i,j = <span class="number">0</span>,<span class="number">0</span></div>
+<div class="code-line" id="l11">    <span class="keyword">while</span> i &lt; len(lista1) and j &lt; len(lista2):</div>
+<div class="code-line" id="l12">        <span class="keyword">if</span> lista1[i] &lt; lista2[j]:</div>
+<div class="code-line" id="l13">            final.append(lista1[i])</div>
+<div class="code-line" id="l14">            i += <span class="number">1</span></div>
+<div class="code-line" id="l15">        <span class="keyword">else</span>:</div>
+<div class="code-line" id="l16">            final.append(lista2[j])</div>
+<div class="code-line" id="l17">            j += <span class="number">1</span></div>
+<div class="code-line" id="l18">    <span class="keyword">while</span> i &lt; len(lista1):</div>
+<div class="code-line" id="l19">        final.append(lista1[i])</div>
+<div class="code-line" id="l20">        i += <span class="number">1</span></div>
+<div class="code-line" id="l21">    <span class="keyword">while</span> j &lt; len(lista2):</div>
+<div class="code-line" id="l22">        final.append(lista2[j])</div>
+<div class="code-line" id="l23">        j += <span class="number">1</span></div>
+<div class="code-line" id="l24">    <span class="keyword">return</span> final</div>
+
+</div>
+
+<br>
+
+<input id="entrada" value="19,5,1,0,3,8">
+
+<button onclick="iniciar()">
+Iniciar
+</button>
+
+</div>
+
+<!-- AREA VISUAL -->
+
+<div class="visual" id="visual"></div>
+
+</div>
+
+<!-- PANEL ESTADO -->
+
+<div class="floating-state">
+
+<div class="floating-title">
+Estado del Algoritmo
+</div>
+
+<div id="stack"></div>
+
+</div>
+
+<!-- LISTA FINAL -->
+
+<div class="final-box">
+
+<div class="frame-title">
+Lista Final
+</div>
+
+<div class="final-array" id="final"></div>
+
+</div>
+
+<!-- BOTON -->
+
+<button class="fixed-btn" onclick="siguiente()">
+Siguiente Paso
+</button>
+
+<script>
+
+const visual=document.getElementById("visual")
+const stack=document.getElementById("stack")
+const finalDiv=document.getElementById("final")
+
+let pasos=[]
+let actual=0
+let contador=0
+
+function activar(linea){
+
+document
+.querySelectorAll(".code-line")
+.forEach(x=>x.classList.remove("active"))
+
+const l=document.getElementById(linea)
+
+if(l){
+l.classList.add("active")
+}
+
+}
+
+function nodo(id,arr,x,y,label="",clase="",compare=[]){
+
+return{
+id,
+arr:[...arr],
+x,
+y,
+label,
+clase,
+compare:[...compare],
+visible:true
+}
+
+}
+
+function guardar(line,nodes,frames,final=[]){
+
+pasos.push({
+
+line,
+
+nodes:JSON.parse(JSON.stringify(nodes)),
+
+frames:JSON.parse(JSON.stringify(frames)),
+
+final:[...final]
+
+})
+
+}
+
+function render(step){
+
+visual.innerHTML=""
+
+activar(step.line)
+
+step.nodes
+.filter(n=>n.visible)
+.forEach(n=>{
+
+const div=document.createElement("div")
+
+div.className="node"
+
+div.style.left=n.x+"px"
+div.style.top=n.y+"px"
+
+div.innerHTML=`
+
+<div class="array">
+
+${n.arr.map((v,i)=>`
+
+<div class="cell ${n.compare.includes(i) ? "compare" : n.clase}">
+${v}
+</div>
+
+`).join("")}
+
+</div>
+
+<div class="label">
+${n.label}
+</div>
+
+`
+
+visual.appendChild(div)
+
+})
+
+stack.innerHTML=""
+
+step.frames.forEach(f=>{
+
+const div=document.createElement("div")
+
+div.className="stack-frame"
+
+div.innerHTML=`
+
+<div class="frame-title">
+${f.title}
+</div>
+
+${f.vars.map(v=>`
+<div class="var">${v}</div>
+`).join("")}
+
+`
+
+stack.appendChild(div)
+
+})
+
+finalDiv.innerHTML=step.final.map(v=>`
+<div class="cell sorted">${v}</div>
+`).join("")
+
+}
+
+function siguiente(){
+
+if(actual>=pasos.length){
+return
+}
+
+render(pasos[actual])
+
+actual++
+
+}
+
+/* MOTOR */
+
+function mergeVisual(arr,x,y,space,nodes){
+
+const id=contador++
+
+const current=nodo(
+id,
+arr,
+x,
+y,
+"Sublista"
+)
+
+nodes.push(current)
+
+guardar(
+"l1",
+nodes,
+[
+{
+title:"merge_sort",
+vars:[
+`lista = [${arr}]`
+]
+}
+]
+)
+
+if(arr.length<=1){
+
+current.clase="base"
+current.label="Caso Base"
+
+guardar(
+"l3",
+nodes,
+[
+{
+title:"Caso Base",
+vars:[
+`return [${arr}]`
+]
+}
+],
+arr
+)
+
+return [...arr]
+
+}
+
+const medio=Math.floor(arr.length/2)
+
+const izquierda=arr.slice(0,medio)
+const derecha=arr.slice(medio)
+
+const offset=Math.max(space,arr.length*35)
+
+/* MOSTRAR AMBAS LISTAS A LA VEZ */
+
+const leftNode=nodo(
+"left-"+id,
+izquierda,
+x-offset,
+y+130,
+"Izquierda"
+)
+
+const rightNode=nodo(
+"right-"+id,
+derecha,
+x+offset,
+y+130,
+"Derecha"
+)
+
+nodes.push(leftNode)
+nodes.push(rightNode)
+
+guardar(
+"l4",
+nodes,
+[
+{
+title:"División",
+vars:[
+`medio = ${medio}`,
+`izquierda = [${izquierda}]`,
+`derecha = [${derecha}]`
+]
+}
+]
+)
+
+/* IZQUIERDA */
+
+const izq=mergeVisual(
+izquierda,
+x-offset,
+y+130,
+space*0.6,
+nodes
+)
+
+/* DERECHA */
+
+const der=mergeVisual(
+derecha,
+x+offset,
+y+130,
+space*0.6,
+nodes
+)
+
+/* MERGE */
+
+let final=[]
+let i=0
+let j=0
+
+guardar(
+"l10",
+nodes,
+[
+{
+title:"Inicio Merge",
+vars:[
+`lista1 = [${izq}]`,
+`lista2 = [${der}]`
+]
+}
+],
+final
+)
+
+while(i<izq.length && j<der.length){
+
+guardar(
+"l12",
+[
+...nodes,
+nodo(
+"compare1",
+izq,
+x-130,
+y+260,
+"lista1",
+"",
+[i]
+),
+nodo(
+"compare2",
+der,
+x+130,
+y+260,
+"lista2",
+"",
+[j]
+),
+nodo(
+"final",
+final,
+x,
+y+360,
+"final",
+"sorted"
+)
+],
+[
+{
+title:"Comparación",
+vars:[
+`${izq[i]} < ${der[j]} = ${izq[i] < der[j]}`,
+izq[i] < der[j]
+? `${izq[i]} es menor que ${der[j]}`
+: `${der[j]} es menor que ${izq[i]}`
+]
+}
+],
+final
+)
+
+if(izq[i]<der[j]){
+
+final.push(izq[i])
+
+guardar(
+"l13",
+[
+...nodes,
+nodo(
+"final",
+final,
+x,
+y+360,
+"final",
+"sorted"
+)
+],
+[
+{
+title:"Agregar izquierda",
+vars:[
+`${izq[i]} es menor`,
+`Se agrega ${izq[i]}`,
+`final = [${final}]`
+]
+}
+],
+final
+)
+
+i++
+
+}else{
+
+final.push(der[j])
+
+guardar(
+"l16",
+[
+...nodes,
+nodo(
+"final",
+final,
+x,
+y+360,
+"final",
+"sorted"
+)
+],
+[
+{
+title:"Agregar derecha",
+vars:[
+`${der[j]} es menor`,
+`Se agrega ${der[j]}`,
+`final = [${final}]`
+]
+}
+],
+final
+)
+
+j++
+
+}
+
+}
+
+/* REZAGADOS */
+
+while(i<izq.length){
+
+final.push(izq[i])
+
+guardar(
+"l19",
+[
+...nodes,
+nodo(
+"final",
+final,
+x,
+y+360,
+"final",
+"sorted"
+)
+],
+[
+{
+title:"Rezagado izquierda",
+vars:[
+`Se agrega ${izq[i]}`,
+`final = [${final}]`
+]
+}
+],
+final
+)
+
+i++
+
+}
+
+while(j<der.length){
+
+final.push(der[j])
+
+guardar(
+"l22",
+[
+...nodes,
+nodo(
+"final",
+final,
+x,
+y+360,
+"final",
+"sorted"
+)
+],
+[
+{
+title:"Rezagado derecha",
+vars:[
+`Se agrega ${der[j]}`,
+`final = [${final}]`
+]
+}
+],
+final
+)
+
+j++
+
+}
+
+/* OCULTAR HIJOS */
+
+nodes.forEach(n=>{
+
+if(
+n.id!==id &&
+n.y>y
+){
+n.visible=false
+}
+
+})
+
+/* REEMPLAZAR */
+
+current.arr=[...final]
+current.clase="sorted"
+current.label="Ordenado"
+
+guardar(
+"l24",
+nodes,
+[
+{
+title:"Sublista Ordenada",
+vars:[
+`return [${final}]`
+]
+}
+],
+final
+)
+
+return [...final]
+
+}
+
+function iniciar(){
+
+pasos=[]
+actual=0
+contador=0
+
+const valores=document
+.getElementById("entrada")
+.value
+.split(",")
+.map(x=>parseInt(x.trim()))
+.filter(x=>!isNaN(x))
+
+mergeVisual(
+valores,
+(window.innerWidth-300)/2,
+40,
+230,
+[]
+)
+
+render(pasos[0])
+
+actual=1
+
+}
+
+</script>
+
+</body>
+</html>
